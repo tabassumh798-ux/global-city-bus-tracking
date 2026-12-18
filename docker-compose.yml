@@ -1,0 +1,30 @@
+services:
+  dynamodb-local:
+    image: amazon/dynamodb-local:latest
+    ports:
+      - "8000:8000"
+    command: "-jar DynamoDBLocal.jar -sharedDb"
+
+  backend:
+    image: python:3.10-slim
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+    ports:
+      - "5000:5000"
+    environment:
+      STORAGE_BACKEND: dynamodb
+      DYNAMODB_ENDPOINT_URL: http://dynamodb-local:8000
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_ACCESS_KEY: local
+      SNS_USE_MOCK: "true"
+      PASSENGER_JWT_SECRET: local-dev-passenger-secret-at-least-32-bytes
+      ADMIN_JWT_SECRET: local-dev-admin-secret-at-least-32-bytes
+    command: >
+      sh -c "pip install -r requirements.txt &&
+             python scripts/create_tables.py &&
+             python scripts/seed_demo_data.py &&
+             python app.py"
+    depends_on:
+      - dynamodb-local

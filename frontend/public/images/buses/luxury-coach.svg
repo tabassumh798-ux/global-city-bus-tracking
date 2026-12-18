@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Luxury Express Coach">
+  <defs>
+    <linearGradient id="skyLux" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#142B4A"/>
+      <stop offset="60%" stop-color="#2697E8"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="coachGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#142B4A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#skyLux)"/>
+  <!-- Scenic mountains -->
+  <polygon points="0,350 160,180 330,350" fill="#1E3A5F" opacity="0.5"/>
+  <polygon points="240,350 460,160 680,350" fill="#172E4E" opacity="0.45"/>
+  <polygon points="520,350 700,200 800,350" fill="#1E3A5F" opacity="0.5"/>
+  <!-- Highway -->
+  <rect x="0" y="350" width="800" height="130" fill="#1E293B"/>
+  <rect x="0" y="346" width="800" height="5" fill="#94A3B8"/>
+  <ellipse cx="400" cy="364" rx="305" ry="14" fill="#020617" opacity="0.45"/>
+  <!-- Luxury Coach Body -->
+  <path d="M95 160 Q95 140 120 140 H640 Q688 140 700 185 L710 295 Q710 335 675 335 H115 Q95 335 95 310 Z" fill="url(#coachGold)" stroke="#38BDF8" stroke-width="2.5"/>
+  <!-- Aerodynamic Gold & Sky Accent Ribbon -->
+  <path d="M95 258 L695 242 L702 254 L95 270 Z" fill="#2697E8"/>
+  <path d="M95 270 L702 254 L704 260 L95 276 Z" fill="#F59E0B"/>
+  <!-- Tinted Flush Panoramic Glass -->
+  <path d="M115 156 H635 Q672 156 682 185 L688 238 H115 Z" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>
+  <!-- Window mullions -->
+  <g stroke="#334155" stroke-width="3">
+    <line x1="210" y1="156" x2="210" y2="238"/>
+    <line x1="310" y1="156" x2="310" y2="238"/>
+    <line x1="410" y1="156" x2="410" y2="238"/>
+    <line x1="510" y1="156" x2="510" y2="238"/>
+    <line x1="605" y1="156" x2="605" y2="238"/>
+  </g>
+  <!-- Luggage bays -->
+  <g fill="#0F172A" stroke="#475569" stroke-width="1.5">
+    <rect x="265" y="280" width="90" height="44" rx="4"/>
+    <rect x="365" y="280" width="90" height="44" rx="4"/>
+    <rect x="465" y="280" width="90" height="44" rx="4"/>
+  </g>
+  <!-- Brand typography -->
+  <text x="132" y="305" font-family="sans-serif" font-size="14" font-weight="800" fill="#F8FAFC" letter-spacing="2">EXECUTIVE LUXURY</text>
+  <!-- LED Headlight -->
+  <path d="M690 286 L708 282 L708 298 L688 298 Z" fill="#E0F2FE"/>
+  <!-- Wheels -->
+  <circle cx="205" cy="336" r="32" fill="#020617"/>
+  <circle cx="205" cy="336" r="18" fill="#E2E8F0"/>
+  <circle cx="205" cy="336" r="7" fill="#142B4A"/>
+  <circle cx="595" cy="336" r="32" fill="#020617"/>
+  <circle cx="595" cy="336" r="18" fill="#E2E8F0"/>
+  <circle cx="595" cy="336" r="7" fill="#142B4A"/>
+</svg>

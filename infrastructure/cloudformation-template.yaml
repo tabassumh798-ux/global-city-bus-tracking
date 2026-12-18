@@ -1,0 +1,307 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Global City Bus Route Tracking & Smart Transport Management Platform (DynamoDB + SNS + IAM)
+
+Parameters:
+  TablePrefix:
+    Type: String
+    Default: CityBus_
+  AlertEmailEndpoint:
+    Type: String
+    Default: ""
+    Description: Optional initial operations email to subscribe to the SNS alert topic.
+
+Conditions:
+  HasEmailEndpoint: !Not [!Equals [!Ref AlertEmailEndpoint, ""]]
+
+Resources:
+  PassengersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${TablePrefix}Passengers"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: passenger_id
+          AttributeType: S
+        - AttributeName: email
+          AttributeType: S
+      KeySchema:
+        - AttributeName: passenger_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: email-index
+          KeySchema:
+            - AttributeName: email
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+
+  AdminUsersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${TablePrefix}AdminUsers"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: admin_id
+          AttributeType: S
+        - AttributeName: email
+          AttributeType: S
+      KeySchema:
+        - AttributeName: admin_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: email-index
+          KeySchema:
+            - AttributeName: email
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+
+  RoutesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${TablePrefix}Routes"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: route_id
+          AttributeType: S
+        - AttributeName: country
+          AttributeType: S
+        - AttributeName: city
+          AttributeType: S
+      KeySchema:
+        - AttributeName: route_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: country-city-index
+          KeySchema:
+            - AttributeName: country
+              KeyType: HASH
+            - AttributeName: city
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  BusesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${TablePrefix}Buses"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: bus_id
+          AttributeType: S
+        - AttributeName: route_id
+          AttributeType: S
+        - AttributeName: bus_number
+          AttributeType: S
+      KeySchema:
+        - AttributeName: bus_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: route-index
+          KeySchema:
+            - AttributeName: route_id
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+        - IndexName: bus-number-index
+          KeySchema:
+            - AttributeName: bus_number
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+
+  BusDevicesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${TablePrefix}BusDevices"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: device_id
+          AttributeType: S
+        - AttributeName: bus_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: device_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: bus-index
+          KeySchema:
+            - AttributeName: bus_id
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+
+  BusLocationsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${TablePrefix}BusLocations"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: bus_id
+          AttributeType: S
+        - AttributeName: timestamp
+          AttributeType: S
+        - AttributeName: location_source
+          AttributeType: S
+      KeySchema:
+        - AttributeName: bus_id
+          KeyType: HASH
+        - AttributeName: timestamp
+          KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: ttl_epoch
+        Enabled: true
+      GlobalSecondaryIndexes:
+        - IndexName: source-index
+          KeySchema:
+            - AttributeName: location_source
+              KeyType: HASH
+            - AttributeName: timestamp
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  BusSchedulesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${TablePrefix}BusSchedules"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: schedule_id
+          AttributeType: S
+        - AttributeName: bus_id
+          AttributeType: S
+        - AttributeName: route_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: schedule_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: bus-index
+          KeySchema:
+            - AttributeName: bus_id
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+        - IndexName: route-index
+          KeySchema:
+            - AttributeName: route_id
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+
+  AlertSubscriptionsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${TablePrefix}AlertSubscriptions"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: subscription_id
+          AttributeType: S
+        - AttributeName: passenger_id
+          AttributeType: S
+        - AttributeName: route_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: subscription_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: passenger-index
+          KeySchema:
+            - AttributeName: passenger_id
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+        - IndexName: route-index
+          KeySchema:
+            - AttributeName: route_id
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+
+  NotificationsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${TablePrefix}Notifications"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: notification_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: notification_id
+          KeyType: HASH
+
+  AdminAuditLogsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${TablePrefix}AdminAuditLogs"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: log_id
+          AttributeType: S
+        - AttributeName: admin_id
+          AttributeType: S
+        - AttributeName: timestamp
+          AttributeType: S
+      KeySchema:
+        - AttributeName: log_id
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: ttl_epoch
+        Enabled: true
+      GlobalSecondaryIndexes:
+        - IndexName: admin-index
+          KeySchema:
+            - AttributeName: admin_id
+              KeyType: HASH
+            - AttributeName: timestamp
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  TransitAlertsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: CityBusTransitAlerts
+      DisplayName: CITY BUS Alerts
+
+  OpsEmailSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasEmailEndpoint
+    Properties:
+      TopicArn: !Ref TransitAlertsTopic
+      Protocol: email
+      Endpoint: !Ref AlertEmailEndpoint
+
+  BackendAppPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: CityBusBackendDynamoSnsPolicy
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action:
+              - dynamodb:GetItem
+              - dynamodb:PutItem
+              - dynamodb:UpdateItem
+              - dynamodb:DeleteItem
+              - dynamodb:Query
+              - dynamodb:Scan
+              - dynamodb:DescribeTable
+            Resource:
+              - !Sub "arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${TablePrefix}*"
+              - !Sub "arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${TablePrefix}*/index/*"
+          - Effect: Allow
+            Action:
+              - sns:Publish
+              - sns:Subscribe
+            Resource: !Ref TransitAlertsTopic
+
+Outputs:
+  SnsTopicArn:
+    Description: Amazon SNS Topic ARN for transit alerts
+    Value: !Ref TransitAlertsTopic
+  BackendPolicyArn:
+    Description: Least-privilege IAM policy ARN for the Flask backend
+    Value: !Ref BackendAppPolicy

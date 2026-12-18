@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Air-Conditioned City Bus">
+  <defs>
+    <linearGradient id="skyAc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCEEFF"/>
+      <stop offset="100%" stop-color="#F5F7FA"/>
+    </linearGradient>
+    <linearGradient id="bodyAc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#142B4A"/>
+      <stop offset="100%" stop-color="#1E4273"/>
+    </linearGradient>
+    <linearGradient id="glassAc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#skyAc)"/>
+  <!-- City skyline -->
+  <g fill="#CBD9E8">
+    <rect x="40" y="130" width="75" height="230" rx="4"/>
+    <rect x="130" y="95" width="90" height="265" rx="4"/>
+    <rect x="240" y="150" width="65" height="210" rx="4"/>
+    <rect x="490" y="110" width="85" height="250" rx="4"/>
+    <rect x="595" y="140" width="70" height="220" rx="4"/>
+    <rect x="680" y="85" width="80" height="275" rx="4"/>
+  </g>
+  <!-- Road -->
+  <rect x="0" y="360" width="800" height="120" fill="#2A3647"/>
+  <rect x="0" y="356" width="800" height="6" fill="#94A3B8"/>
+  <g fill="#F59E0B" opacity="0.85">
+    <rect x="40" y="418" width="80" height="8" rx="4"/>
+    <rect x="180" y="418" width="80" height="8" rx="4"/>
+    <rect x="320" y="418" width="80" height="8" rx="4"/>
+    <rect x="460" y="418" width="80" height="8" rx="4"/>
+    <rect x="600" y="418" width="80" height="8" rx="4"/>
+  </g>
+  <!-- Shadow -->
+  <ellipse cx="400" cy="368" rx="285" ry="14" fill="#0F172A" opacity="0.35"/>
+  <!-- Rooftop AC HVAC Pods -->
+  <rect x="200" y="145" width="160" height="22" rx="10" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="400" y="145" width="160" height="22" rx="10" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+  <line x1="220" y1="156" x2="340" y2="156" stroke="#2697E8" stroke-width="3" stroke-dasharray="10 6"/>
+  <line x1="420" y1="156" x2="540" y2="156" stroke="#2697E8" stroke-width="3" stroke-dasharray="10 6"/>
+  <!-- Bus Body -->
+  <rect x="120" y="165" width="560" height="175" rx="22" fill="#FFFFFF" stroke="#142B4A" stroke-width="3"/>
+  <path d="M120 278 H680 V318 Q680 340 658 340 H142 Q120 340 120 318 Z" fill="url(#bodyAc)"/>
+  <!-- Sky blue climate stripe -->
+  <rect x="120" y="266" width="560" height="12" fill="#2697E8"/>
+  <!-- Panoramic Tinted Windows -->
+  <rect x="140" y="182" width="105" height="74" rx="8" fill="url(#glassAc)"/>
+  <rect x="255" y="182" width="105" height="74" rx="8" fill="url(#glassAc)"/>
+  <rect x="370" y="182" width="105" height="74" rx="8" fill="url(#glassAc)"/>
+  <rect x="485" y="182" width="105" height="74" rx="8" fill="url(#glassAc)"/>
+  <!-- Front Windshield -->
+  <path d="M600 182 H658 Q670 182 672 200 L674 256 H600 Z" fill="url(#glassAc)"/>
+  <!-- Digital LED Route Display -->
+  <rect x="606" y="188" width="54" height="16" rx="3" fill="#0F172A"/>
+  <text x="633" y="199" font-family="sans-serif" font-size="9" font-weight="bold" fill="#38BDF8" text-anchor="middle">AC-104</text>
+  <!-- Doors -->
+  <rect x="556" y="184" width="32" height="145" rx="4" fill="#1E293B" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="572" y1="184" x2="572" y2="329" stroke="#475569" stroke-width="2"/>
+  <!-- Snowflake / Climate Badge -->
+  <circle cx="170" cy="308" r="16" fill="#2697E8"/>
+  <text x="170" y="313" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">AC</text>
+  <text x="200" y="312" font-family="sans-serif" font-size="13" font-weight="700" fill="#E2E8F0">CLIMATE CONTROLLED TRANSIT</text>
+  <!-- Headlights -->
+  <rect x="665" y="294" width="15" height="14" rx="4" fill="#FEF08A"/>
+  <rect x="120" y="294" width="10" height="18" rx="3" fill="#EF4444"/>
+  <!-- Wheels -->
+  <g>
+    <circle cx="235" cy="340" r="32" fill="#0F172A"/>
+    <circle cx="235" cy="340" r="18" fill="#CBD5E1"/>
+    <circle cx="235" cy="340" r="7" fill="#142B4A"/>
+    <circle cx="545" cy="340" r="32" fill="#0F172A"/>
+    <circle cx="545" cy="340" r="18" fill="#CBD5E1"/>
+    <circle cx="545" cy="340" r="7" fill="#142B4A"/>
+  </g>
+</svg>

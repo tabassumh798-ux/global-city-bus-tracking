@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CITY BUS | Global Smart Transport &amp; Live GPS Tracking</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --p:#142B4A; --pd:#0D1E35; --s:#2697E8; --bg:#F5F7FA; --card:#fff; --muted:#52637A; --bd:#E2E8F0; --ok:#16A34A; --warn:#EA580C; --err:#DC2626; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--p); line-height:1.55; }
+    h1,h2,h3,h4 { font-family:'Plus Jakarta Sans',Inter,sans-serif; margin-top:0; }
+    .container { max-width:1240px; margin:0 auto; padding:0 20px; }
+    .navbar { position:sticky; top:0; z-index:900; background:var(--p); color:#fff; border-bottom:1px solid rgba(255,255,255,.12); }
+    .navbar-inner { display:flex; align-items:center; justify-content:space-between; min-height:66px; gap:12px; flex-wrap:wrap; padding:8px 0; }
+    .brand { font-weight:800; font-size:1.15rem; display:flex; align-items:center; gap:8px; cursor:pointer; }
+    .nav-links { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .nav-btn { background:transparent; border:none; color:rgba(255,255,255,.88); font-weight:600; font-size:.86rem; cursor:pointer; padding:6px 10px; border-radius:8px; }
+    .nav-btn:hover, .nav-btn.active { background:rgba(38,151,232,.25); color:#fff; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:10px 18px; border-radius:10px; font-weight:600; font-size:.9rem; border:1.5px solid transparent; cursor:pointer; }
+    .btn-primary { background:var(--s); color:#fff; }
+    .btn-navy { background:var(--p); color:#fff; }
+    .btn-outline { background:#fff; color:var(--p); border-color:var(--bd); }
+    .btn-outline-light { background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.35); }
+    .btn-sm { padding:6px 12px; font-size:.82rem; border-radius:8px; }
+    .card { background:#fff; border:1px solid var(--bd); border-radius:14px; padding:18px; box-shadow:0 2px 10px rgba(20,43,74,.05); }
+    .hero { background:linear-gradient(135deg, #0D1E35 0%, #142B4A 58%, #1D4374 100%); color:#fff; padding:52px 0; }
+    .hero-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:30px; align-items:center; }
+    .hero-collage { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .tile { border-radius:12px; overflow:hidden; position:relative; aspect-ratio:16/10; border:2px solid rgba(255,255,255,.16); }
+    .tile.wide { grid-column:span 2; aspect-ratio:21/9; }
+    .tile img { width:100%; height:100%; object-fit:cover; display:block; }
+    .tile span { position:absolute; left:8px; bottom:8px; background:rgba(13,30,53,.85); color:#fff; padding:3px 9px; border-radius:999px; font-size:.72rem; font-weight:600; }
+    .grid-5 { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+    .grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    @media (max-width:960px) { .hero-grid,.grid-5,.grid-4,.grid-3,.grid-2 { grid-template-columns:1fr; } }
+    .bus-img { width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:10px; }
+    .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:.74rem; font-weight:700; }
+    .b-ok { background:#DCFCE7; color:#16A34A; }
+    .b-warn { background:#FFEDD5; color:#EA580C; }
+    .b-err { background:#FEE2E2; color:#DC2626; }
+    .b-info { background:#E0F2FE; color:#0369A1; }
+    .banner { padding:11px 15px; border-radius:10px; font-size:.88rem; margin-bottom:14px; font-weight:500; }
+    .banner.demo { background:#FFF7ED; border:1px solid #FDBA74; color:#9A3412; }
+    .banner.real { background:#F0FDF4; border:1px solid #86EFAC; color:#166534; }
+    .banner.err { background:#FEE2E2; border:1px solid #FCA5A5; color:#991B1B; }
+    .input,.select,.textarea { width:100%; padding:9px 12px; border:1.5px solid var(--bd); border-radius:9px; font-family:inherit; font-size:.9rem; }
+    table { width:100%; border-collapse:collapse; font-size:.86rem; }
+    th,td { padding:10px 12px; border-bottom:1px solid var(--bd); text-align:left; }
+    th { background:#F8FAFC; color:var(--muted); font-size:.75rem; text-transform:uppercase; }
+    .hidden { display:none !important; }
+    .map-box { width:100%; height:460px; border-radius:12px; border:1px solid var(--bd); }
+    footer { background:var(--pd); color:#CBD5E1; padding:32px 0; margin-top:48px; font-size:.86rem; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand" onclick="showView('home')">&#128652; CITY BUS</div>
+      <div class="nav-links">
+        <button class="nav-btn active" data-view="home" onclick="showView('home')">Home</button>
+        <button class="nav-btn" onclick="showView('home'); setTimeout(()=>document.getElementById('about-sec').scrollIntoView(),50)">About</button>
+        <button class="nav-btn" data-view="routes" onclick="showView('routes')">Bus Routes</button>
+        <button class="nav-btn" data-view="track" onclick="showView('track')">Live Tracking</button>
+        <button class="nav-btn" data-view="nearby" onclick="showView('nearby')">Nearby Buses</button>
+        <button class="nav-btn" onclick="showView('home'); setTimeout(()=>document.getElementById('features-sec').scrollIntoView(),50)">Features</button>
+        <button class="nav-btn" onclick="showView('home'); setTimeout(()=>document.getElementById('contact-sec').scrollIntoView(),50)">Contact</button>
+        <button class="nav-btn" data-view="login" onclick="showView('login')">Login</button>
+        <button class="btn btn-primary btn-sm" onclick="showView('login')">Register</button>
+        <button class="btn btn-outline-light btn-sm" onclick="showView('admin')">Admin Login</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME VIEW -->
+  <main id="view-home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge b-info" style="margin-bottom:10px">Global Smart-City Transit Cloud</span>
+          <h1 style="color:#fff;font-size:clamp(2.4rem,5vw,3.7rem);margin-bottom:6px">CITY BUS</h1>
+          <p style="color:#7DD3FC;font-size:1.35rem;font-weight:700;margin:0 0 12px">Your City. Your Bus. Your Journey.</p>
+          <p style="color:#CBD5E1;margin:0 0 24px">Explore routes, track buses in real time, discover nearby transportation, and travel smarter with intelligent GPS technology.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <button class="btn btn-primary" onclick="showView('track')">TRACK YOUR BUS</button>
+            <button class="btn btn-outline-light" onclick="showView('nearby')">FIND NEARBY BUSES</button>
+            <button class="btn btn-outline-light" onclick="showView('routes')">EXPLORE BUS ROUTES</button>
+            <button class="btn btn-outline-light" onclick="showView('login')">USER LOGIN</button>
+            <button class="btn btn-outline-light" onclick="showView('admin')">ADMIN LOGIN</button>
+          </div>
+        </div>
+        <div class="hero-collage">
+          <div class="tile wide"><img src="/images/buses/modern-electric-bus.jpg" alt="Modern Electric Bus"><span>Modern Electric Smart Transit</span></div>
+          <div class="tile"><img src="/images/buses/city-public-bus.jpg" alt="City Public Bus"><span>City Public Transport</span></div>
+          <div class="tile"><img src="/images/buses/double-decker-bus.svg" alt="Double Decker Bus"><span>Double-Decker Metro</span></div>
+          <div class="tile"><img src="/images/buses/intercity-bus.jpg" alt="Intercity Bus"><span>Intercity Express</span></div>
+          <div class="tile"><img src="/images/buses/articulated-bus.svg" alt="Articulated Bus"><span>Articulated BRT</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding:48px 20px">
+      <h2 style="text-align:center;margin-bottom:8px">Types of Buses on CITY BUS</h2>
+      <p style="text-align:center;color:var(--muted);margin-bottom:28px">Complete urban, electric, luxury, school, and BRT transit coverage.</p>
+      <div id="bus-types-grid" class="grid-5"></div>
+    </section>
+
+    <section id="about-sec" style="background:#fff;padding:48px 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)">
+      <div class="container">
+        <h2 style="text-align:center;margin-bottom:24px">How GPS Tracking Works</h2>
+        <div class="grid-4">
+          <div class="card"><h3>01. Device Auth</h3><p style="color:var(--muted);font-size:.88rem">Authorized bus GPS trackers authenticate via device ID &amp; PBKDF2-hashed key.</p></div>
+          <div class="card"><h3>02. DynamoDB Cloud</h3><p style="color:var(--muted);font-size:.88rem">Flask REST APIs validate lat/lon &amp; UTC timestamps and store them in Amazon DynamoDB.</p></div>
+          <div class="card"><h3>03. World Map</h3><p style="color:var(--muted);font-size:.88rem">OpenStreetMap + Leaflet.js display real vs DEMO DATA buses clearly across cities.</p></div>
+          <div class="card"><h3>04. Nearby &amp; SNS</h3><p style="color:var(--muted);font-size:.88rem">Haversine proximity finds nearby buses and Amazon SNS delivers email alerts.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features-sec" class="container" style="padding:48px 20px">
+      <h2 style="text-align:center;margin-bottom:24px">Why Choose CITY BUS &amp; Popular Routes</h2>
+      <div id="home-routes" class="grid-3"></div>
+    </section>
+
+    <section id="contact-sec" class="container" style="padding:0 20px 24px">
+      <div class="card grid-2">
+        <div>
+          <h3>Contact Transit Operations</h3>
+          <p style="color:var(--muted);margin:0">Email: support@citybus-transit.example | Hotline: +1 (800) 555-BUS1</p>
+        </div>
+        <div style="text-align:right">
+          <button class="btn btn-navy" onclick="showView('admin')">Open Separate Admin Portal &rarr;</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIVE TRACKING VIEW -->
+  <main id="view-track" class="container hidden" style="padding:28px 20px">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px">
+      <div>
+        <h1 style="margin:0">Global Live Bus Tracking</h1>
+        <p style="margin:0;color:var(--muted)">Search worldwide buses, toggle REAL vs DEMO GPS mode, and detect your current location.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-sm btn-outline" id="btn-mode-real" onclick="setTrackMode('real')">REAL GPS MODE</button>
+        <button class="btn btn-sm btn-primary" id="btn-mode-demo" onclick="setTrackMode('demo')">DEMO GPS MODE</button>
+        <button class="btn btn-sm btn-navy" onclick="useMyLocation('track')">USE MY CURRENT LOCATION</button>
+        <button class="btn btn-sm btn-outline" onclick="loadLiveTracking(true)">Refresh</button>
+      </div>
+    </div>
+    <div id="track-banner" class="banner demo">DEMO DATA MODE ACTIVE: Showing simulated demonstration bus movements.</div>
+    <div class="card" style="margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <input id="track-search" class="input" style="flex:2;min-width:220px" placeholder="Search bus number, route ID, city, or country..." />
+      <button class="btn btn-primary btn-sm" onclick="loadLiveTracking(false)">Search</button>
+    </div>
+    <div class="grid-2" style="grid-template-columns:1.6fr .9fr;align-items:start">
+      <div class="card" style="padding:10px"><div id="track-map" class="map-box"></div></div>
+      <div class="card" style="max-height:480px;overflow:auto">
+        <h3>Live Buses (<span id="track-count">0</span>)</h3>
+        <div id="track-list" style="display:grid;gap:8px"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- NEARBY BUSES VIEW -->
+  <main id="view-nearby" class="container hidden" style="padding:28px 20px">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px">
+      <div>
+        <h1 style="margin:0">NEARBY BUSES</h1>
+        <p style="margin:0;color:var(--muted)">Permission-based passenger GPS detection with distance filter &amp; ETA.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="useMyLocation('nearby')">USE MY CURRENT LOCATION</button>
+        <button class="btn btn-outline" onclick="loadNearby()">Refresh Location</button>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <strong>Radius:</strong>
+      <button class="btn btn-sm btn-outline" onclick="setRadius(1)">1 km</button>
+      <button class="btn btn-sm btn-outline" onclick="setRadius(3)">3 km</button>
+      <button class="btn btn-sm btn-navy" id="rad-5" onclick="setRadius(5)">5 km</button>
+      <button class="btn btn-sm btn-outline" onclick="setRadius(10)">10 km</button>
+      <span id="nearby-coords" style="margin-left:auto;font-size:.84rem;color:var(--muted)">Waiting for location permission...</span>
+    </div>
+    <div class="grid-2" style="grid-template-columns:1.4fr 1fr;align-items:start">
+      <div class="card" style="padding:10px"><div id="nearby-map" class="map-box"></div></div>
+      <div class="card" id="nearby-list">Click <strong>USE MY CURRENT LOCATION</strong> to detect buses around you.</div>
+    </div>
+  </main>
+
+  <!-- ROUTES VIEW -->
+  <main id="view-routes" class="container hidden" style="padding:28px 20px">
+    <h1>Explore Bus Routes Worldwide</h1>
+    <div id="routes-table-wrap" class="card"></div>
+  </main>
+
+  <!-- PASSENGER AUTH VIEW -->
+  <main id="view-login" class="container hidden" style="max-width:520px;padding:42px 20px">
+    <div class="card">
+      <h2>Passenger Login / Register</h2>
+      <div id="pax-msg"></div>
+      <div style="display:grid;gap:10px;margin-bottom:14px">
+        <input id="pax-name" class="input" placeholder="Full Name (for Registration)" />
+        <input id="pax-email" class="input" type="email" placeholder="Email Address" />
+        <input id="pax-pass" class="input" type="password" placeholder="Password (min 8 chars)" />
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-primary" onclick="paxAuth('login')">Login</button>
+          <button class="btn btn-navy" onclick="paxAuth('register')">Register</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ADMIN PORTAL VIEW -->
+  <main id="view-admin" class="container hidden" style="padding:28px 20px">
+    <div id="admin-login-box" class="card" style="max-width:460px;margin:28px auto">
+      <span class="badge b-info" style="margin-bottom:8px">Separate Role-Based Portal</span>
+      <h2>Administrator Login (/admin/login)</h2>
+      <p style="font-size:.86rem;color:var(--muted)">Super Admin, Transport Admin, and GPS Operator access only.</p>
+      <div id="adm-err"></div>
+      <div style="display:grid;gap:10px">
+        <input id="adm-email" class="input" type="email" placeholder="Admin Email" />
+        <input id="adm-pass" class="input" type="password" placeholder="Admin Password" />
+        <button class="btn btn-navy" onclick="adminLogin()">Sign In to Admin Dashboard</button>
+      </div>
+    </div>
+    <div id="admin-dash-box" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <div>
+          <h1 style="margin:0">Admin Transportation Dashboard</h1>
+          <span id="adm-role-badge" class="badge b-info"></span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-primary btn-sm" onclick="stepDemoGps()">Step Demo GPS</button>
+          <button class="btn btn-outline btn-sm" onclick="adminLogout()">Logout</button>
+        </div>
+      </div>
+      <div id="adm-metrics" class="grid-3" style="margin-bottom:18px"></div>
+      <div class="card"><h3>Recent Bus Telemetry</h3><div id="adm-recent"></div></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <span>&copy; 2026 CITY BUS Smart Transport Platform — OpenStreetMap &bull; Python Flask &bull; Amazon DynamoDB &amp; SNS</span>
+      <span>Separate Admin Auth &amp; Authenticated GPS Device Security</span>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const BUS_TYPES = [
+      ["City Public Transport Buses","Urban Core","/images/buses/city-public-bus.jpg"],
+      ["Electric Buses","Zero Emission","/images/buses/electric-bus.jpg"],
+      ["AC City Buses","Climate Controlled","/images/buses/ac-city-bus.svg"],
+      ["Non-AC Public Buses","High Ventilation","/images/buses/non-ac-bus.jpg"],
+      ["Double-Decker Buses","Heritage & Metro","/images/buses/double-decker-bus.svg"],
+      ["School Buses","Student Safety","/images/buses/school-bus.jpg"],
+      ["Luxury Coaches","Executive Travel","/images/buses/luxury-coach.svg"],
+      ["Intercity Buses","Regional Express","/images/buses/intercity-bus.jpg"],
+      ["Modern Electric Buses","Smart Fleet","/images/buses/modern-electric-bus.jpg"],
+      ["Articulated City Buses","BRT Rapid","/images/buses/articulated-bus.svg"],
+    ];
+    document.getElementById("bus-types-grid").innerHTML = BUS_TYPES.map(([n,t,img]) =>
+      `<div class="card" style="padding:12px"><img class="bus-img" src="${img}" alt="${n}"/><span class="badge b-info" style="margin:8px 0 4px">${t}</span><h4 style="margin:0;font-size:.94rem">${n}</h4></div>`
+    ).join("");
+
+    let trackMode = "demo", trackMap = null, trackLayer = null, nearbyMap = null, nearbyLayer = null;
+    let userCoords = null, radiusKm = 5, adminToken = localStorage.getItem("cb_admin_token");
+
+    function showView(v) {
+      ["home","track","nearby","routes","login","admin"].forEach(id => {
+        document.getElementById("view-"+id).classList.toggle("hidden", id !== v);
+      });
+      if (v === "track") { initTrackMap(); loadLiveTracking(false); }
+      if (v === "nearby") { initNearbyMap(); }
+      if (v === "routes") { loadRoutes(); }
+      if (v === "admin" && adminToken) { loadAdminDash(); }
+    }
+
+    function initTrackMap() {
+      if (trackMap) { setTimeout(() => trackMap.invalidateSize(), 100); return; }
+      trackMap = L.map("track-map", { center:[25,12], zoom:2, worldCopyJump:true });
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution:"&copy; OpenStreetMap" }).addTo(trackMap);
+      trackLayer = L.layerGroup().addTo(trackMap);
+    }
+
+    function initNearbyMap() {
+      if (nearbyMap) { setTimeout(() => nearbyMap.invalidateSize(), 100); return; }
+      nearbyMap = L.map("nearby-map", { center:[25,12], zoom:2, worldCopyJump:true });
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution:"&copy; OpenStreetMap" }).addTo(nearbyMap);
+      nearbyLayer = L.layerGroup().addTo(nearbyMap);
+    }
+
+    function setTrackMode(m) {
+      trackMode = m;
+      document.getElementById("track-banner").className = "banner " + m;
+      document.getElementById("track-banner").textContent = m === "demo"
+        ? "DEMO DATA MODE ACTIVE: Showing simulated demonstration bus movements."
+        : "REAL GPS MODE ACTIVE: Displaying only authorized GPS hardware or transport feed coordinates.";
+      loadLiveTracking(false);
+    }
+
+    async function loadLiveTracking(tick) {
+      const q = document.getElementById("track-search").value.trim();
+      const res = await fetch(`/api/tracking/live?mode=${trackMode}&tick=${tick?1:0}&search=${encodeURIComponent(q)}`);
+      const data = await res.json();
+      const buses = data.buses || [];
+      document.getElementById("track-count").textContent = buses.length;
+      trackLayer.clearLayers();
+      if (userCoords) {
+        L.circleMarker([userCoords.lat, userCoords.lon], { radius:8, color:"#fff", fillColor:"#2697E8", fillOpacity:1, weight:3 }).bindPopup("Your Current Location").addTo(trackLayer);
+      }
+      document.getElementById("track-list").innerHTML = buses.length ? buses.map(b => {
+        L.marker([b.latitude, b.longitude]).bindPopup(`<b>Bus ${b.bus_number}</b> (${b.location_source})<br/>${b.route_id} &bull; ${b.city}, ${b.country}<br/>Status: ${b.operating_status}<br/>Speed: ${b.speed} km/h`).addTo(trackLayer);
+        return `<div class="card" style="padding:10px;cursor:pointer" onclick="trackMap.flyTo([${b.latitude},${b.longitude}],13)">
+          <div style="display:flex;justify-content:space-between"><strong>${b.bus_number}</strong><span class="badge ${b.is_demo?'b-warn':'b-ok'}">${b.location_source}</span></div>
+          <div style="font-size:.8rem;color:var(--muted)">${b.route_id} &bull; ${b.city}, ${b.country} &bull; ${b.operating_status}</div>
+        </div>`;
+      }).join("") : "<p style='color:var(--muted)'>No buses available in this mode.</p>";
+    }
+
+    function useMyLocation(target) {
+      if (!navigator.geolocation) return alert("Geolocation not supported");
+      navigator.geolocation.getCurrentPosition(pos => {
+        userCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        if (target === "track") { loadLiveTracking(false); trackMap.flyTo([userCoords.lat, userCoords.lon], 12); }
+        if (target === "nearby") { loadNearby(); }
+      }, err => alert("Location permission denied: " + err.message));
+    }
+
+    function setRadius(r) { radiusKm = r; if (userCoords) loadNearby(); }
+
+    async function loadNearby() {
+      if (!userCoords) return;
+      document.getElementById("nearby-coords").textContent = `Your GPS: ${userCoords.lat.toFixed(4)}, ${userCoords.lon.toFixed(4)} (${radiusKm} km)`;
+      const res = await fetch(`/api/tracking/nearby?lat=${userCoords.lat}&lon=${userCoords.lon}&radius_km=${radiusKm}&mode=demo`);
+      const data = await res.json();
+      nearbyLayer.clearLayers();
+      L.circleMarker([userCoords.lat, userCoords.lon], { radius:8, color:"#fff", fillColor:"#2697E8", fillOpacity:1, weight:3 }).bindPopup("You").addTo(nearbyLayer);
+      L.circle([userCoords.lat, userCoords.lon], { radius: radiusKm*1000, color:"#2697E8", fillOpacity:0.08 }).addTo(nearbyLayer);
+      nearbyMap.flyTo([userCoords.lat, userCoords.lon], 13);
+      const buses = data.buses || [];
+      buses.forEach(b => L.marker([b.latitude, b.longitude]).bindPopup(`<b>Bus ${b.bus_number}</b><br/>${b.distance_km} km away`).addTo(nearbyLayer));
+      document.getElementById("nearby-list").innerHTML = buses.length ? buses.map(b =>
+        `<div class="card" style="margin-bottom:8px"><strong>Bus ${b.bus_number}</strong> (${b.route_id})<br/><span style="color:var(--s);font-weight:700">${b.distance_km} km away</span> &bull; ETA ~${b.estimated_arrival_minutes || "N/A"} min</div>`
+      ).join("") : `<p>No buses found within ${radiusKm} km of your coordinates. Try increasing the radius.</p>`;
+    }
+
+    async function loadRoutes() {
+      const res = await fetch("/api/routes");
+      const data = await res.json();
+      const rows = data.routes || [];
+      document.getElementById("home-routes").innerHTML = rows.slice(0,6).map(r =>
+        `<div class="card"><span class="badge b-info">${r.route_id}</span><h3 style="margin:8px 0 4px">${r.route_name}</h3><p style="margin:0;color:var(--muted);font-size:.86rem">${r.origin} &rarr; ${r.destination} (${r.city}, ${r.country})</p></div>`
+      ).join("");
+      document.getElementById("routes-table-wrap").innerHTML = `<table><thead><tr><th>Route</th><th>Name</th><th>Corridor</th><th>City / Country</th><th>Duration</th></tr></thead><tbody>${
+        rows.map(r => `<tr><td><b>${r.route_id}</b></td><td>${r.route_name}</td><td>${r.origin} &rarr; ${r.destination}</td><td>${r.city}, ${r.country}</td><td>${r.estimated_duration_min} min</td></tr>`).join("")
+      }</tbody></table>`;
+    }
+    loadRoutes();
+
+    async function paxAuth(kind) {
+      const body = { full_name: document.getElementById("pax-name").value, email: document.getElementById("pax-email").value, password: document.getElementById("pax-pass").value };
+      const res = await fetch(`/api/auth/${kind}`, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body) });
+      const data = await res.json();
+      document.getElementById("pax-msg").innerHTML = res.ok
+        ? `<div class="banner real">Signed in as ${data.user.full_name} (${data.user.email})</div>`
+        : `<div class="banner err">${data.error}</div>`;
+    }
+
+    async function adminLogin() {
+      const res = await fetch("/api/admin/login", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ email: document.getElementById("adm-email").value, password: document.getElementById("adm-pass").value }) });
+      const data = await res.json();
+      if (!res.ok) { document.getElementById("adm-err").innerHTML = `<div class="banner err">${data.error}</div>`; return; }
+      adminToken = data.token;
+      localStorage.setItem("cb_admin_token", adminToken);
+      loadAdminDash();
+    }
+
+    async function loadAdminDash() {
+      const res = await fetch("/api/admin/dashboard", { headers:{ Authorization: "Bearer " + adminToken } });
+      if (!res.ok) { adminLogout(); return; }
+      const data = await res.json();
+      const me = await (await fetch("/api/admin/me", { headers:{ Authorization: "Bearer " + adminToken } })).json();
+      document.getElementById("admin-login-box").classList.add("hidden");
+      document.getElementById("admin-dash-box").classList.remove("hidden");
+      document.getElementById("adm-role-badge").textContent = `${me.admin.full_name} (${me.admin.role})`;
+      const m = data.metrics;
+      document.getElementById("adm-metrics").innerHTML = [
+        ["Total Buses", m.total_registered_buses], ["Active Buses", m.active_buses], ["Total Routes", m.total_routes],
+        ["Operating", m.buses_currently_operating], ["Delayed", m.delayed_buses], ["GPS Connected", m.gps_connected_buses],
+        ["Outdated GPS", m.outdated_gps_buses], ["Inactive", m.inactive_buses], ["Registered Passengers", m.total_registered_passengers]
+      ].map(([k,v]) => `<div class="card"><div style="font-size:.82rem;color:var(--muted)">${k}</div><div style="font-size:1.8rem;font-weight:800">${v}</div></div>`).join("");
+      document.getElementById("adm-recent").innerHTML = `<table><thead><tr><th>Bus</th><th>Route</th><th>Status</th><th>Source</th><th>Coords</th></tr></thead><tbody>${
+        (data.recent_bus_updates||[]).map(u => `<tr><td><b>${u.bus_number}</b></td><td>${u.route_id}</td><td>${u.operating_status}</td><td>${u.location_source}</td><td>${u.latitude}, ${u.longitude}</td></tr>`).join("")
+      }</tbody></table>`;
+    }
+
+    async function stepDemoGps() {
+      await fetch("/api/admin/gps/demo/tick", { method:"POST", headers:{ Authorization: "Bearer " + adminToken } });
+      loadAdminDash();
+    }
+
+    function adminLogout() {
+      localStorage.removeItem("cb_admin_token"); adminToken = null;
+      document.getElementById("admin-dash-box").classList.add("hidden");
+      document.getElementById("admin-login-box").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>

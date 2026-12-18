@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Articulated BRT City Bus">
+  <defs>
+    <linearGradient id="skyArt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="brtBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#142B4A"/>
+      <stop offset="100%" stop-color="#2697E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#skyArt)"/>
+  <!-- Smart transit shelter in background -->
+  <rect x="60" y="135" width="680" height="225" fill="none"/>
+  <g fill="#CBD5E1">
+    <rect x="80" y="130" width="90" height="230" rx="4"/>
+    <rect x="190" y="100" width="110" height="260" rx="4"/>
+    <rect x="520" y="110" width="100" height="250" rx="4"/>
+    <rect x="640" y="140" width="90" height="220" rx="4"/>
+  </g>
+  <!-- Dedicated BRT Lane -->
+  <rect x="0" y="360" width="800" height="120" fill="#334155"/>
+  <rect x="0" y="360" width="800" height="30" fill="#991B1B" opacity="0.5"/>
+  <ellipse cx="400" cy="368" rx="350" ry="14" fill="#0F172A" opacity="0.35"/>
+  <!-- Front Section -->
+  <rect x="425" y="175" width="320" height="162" rx="18" fill="#FFFFFF" stroke="#142B4A" stroke-width="3"/>
+  <path d="M425 278 H745 V318 Q745 337 725 337 H425 Z" fill="url(#brtBlue)"/>
+  <!-- Rear Section -->
+  <rect x="55" y="175" width="315" height="162" rx="18" fill="#FFFFFF" stroke="#142B4A" stroke-width="3"/>
+  <path d="M55 278 H370 V337 H75 Q55 337 55 318 Z" fill="url(#brtBlue)"/>
+  <!-- Articulated Accordion Joint -->
+  <g>
+    <rect x="368" y="179" width="59" height="154" fill="#475569"/>
+    <line x1="378" y1="179" x2="378" y2="333" stroke="#1E293B" stroke-width="4"/>
+    <line x1="390" y1="179" x2="390" y2="333" stroke="#1E293B" stroke-width="4"/>
+    <line x1="402" y1="179" x2="402" y2="333" stroke="#1E293B" stroke-width="4"/>
+    <line x1="414" y1="179" x2="414" y2="333" stroke="#1E293B" stroke-width="4"/>
+  </g>
+  <!-- Windows Rear -->
+  <g fill="#1E293B">
+    <rect x="75" y="192" width="84" height="70" rx="6"/>
+    <rect x="169" y="192" width="84" height="70" rx="6"/>
+    <rect x="263" y="192" width="88" height="70" rx="6"/>
+  </g>
+  <!-- Windows Front -->
+  <g fill="#1E293B">
+    <rect x="442" y="192" width="84" height="70" rx="6"/>
+    <rect x="536" y="192" width="84" height="70" rx="6"/>
+    <path d="M630 192 H722 Q736 192 738 212 L740 262 H630 Z"/>
+  </g>
+  <!-- BRT Route Label -->
+  <rect x="645" y="198" width="76" height="18" rx="3" fill="#0F172A"/>
+  <text x="683" y="210" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#22C55E" text-anchor="middle">BRT-RAPID 1</text>
+  <text x="115" y="313" font-family="sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" letter-spacing="1">HIGH-CAPACITY ARTICULATED BRT</text>
+  <!-- 3 Axles -->
+  <g>
+    <circle cx="155" cy="338" r="29" fill="#0F172A"/>
+    <circle cx="155" cy="338" r="16" fill="#CBD5E1"/>
+    <circle cx="155" cy="338" r="6" fill="#142B4A"/>
+    <circle cx="485" cy="338" r="29" fill="#0F172A"/>
+    <circle cx="485" cy="338" r="16" fill="#CBD5E1"/>
+    <circle cx="485" cy="338" r="6" fill="#142B4A"/>
+    <circle cx="660" cy="338" r="29" fill="#0F172A"/>
+    <circle cx="660" cy="338" r="16" fill="#CBD5E1"/>
+    <circle cx="660" cy="338" r="6" fill="#142B4A"/>
+  </g>
+</svg>

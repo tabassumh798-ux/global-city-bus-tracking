@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Double-Decker City Bus">
+  <defs>
+    <linearGradient id="skyDd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <linearGradient id="redDd" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B91C1C"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#skyDd)"/>
+  <!-- Metropolitan Skyline -->
+  <g fill="#CBD5E1">
+    <rect x="45" y="100" width="70" height="270" rx="3"/>
+    <rect x="135" y="60" width="85" height="310" rx="3"/>
+    <rect x="590" y="75" width="90" height="295" rx="3"/>
+    <rect x="695" y="120" width="70" height="250" rx="3"/>
+  </g>
+  <!-- Road -->
+  <rect x="0" y="370" width="800" height="110" fill="#1E293B"/>
+  <rect x="0" y="366" width="800" height="6" fill="#94A3B8"/>
+  <ellipse cx="400" cy="378" rx="255" ry="13" fill="#020617" opacity="0.4"/>
+  <!-- Double-Decker Main Body -->
+  <rect x="155" y="95" width="490" height="255" rx="26" fill="url(#redDd)" stroke="#7F1D1D" stroke-width="3"/>
+  <!-- Navy & Sky Accent Band -->
+  <rect x="155" y="215" width="490" height="14" fill="#142B4A"/>
+  <rect x="155" y="229" width="490" height="5" fill="#2697E8"/>
+  <!-- Upper Deck Windows -->
+  <g fill="#1E293B">
+    <rect x="175" y="114" width="68" height="72" rx="8"/>
+    <rect x="252" y="114" width="68" height="72" rx="8"/>
+    <rect x="329" y="114" width="68" height="72" rx="8"/>
+    <rect x="406" y="114" width="68" height="72" rx="8"/>
+    <rect x="483" y="114" width="68" height="72" rx="8"/>
+    <path d="M560 114 H622 Q636 114 638 134 L639 186 H560 Z"/>
+  </g>
+  <!-- Upper Deck Route Display -->
+  <rect x="568" y="192" width="64" height="18" rx="3" fill="#0F172A"/>
+  <text x="600" y="204" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FACC15" text-anchor="middle">38 PICCADILLY</text>
+  <!-- Lower Deck Windows -->
+  <g fill="#1E293B">
+    <rect x="175" y="244" width="74" height="62" rx="7"/>
+    <rect x="258" y="244" width="74" height="62" rx="7"/>
+    <rect x="341" y="244" width="74" height="62" rx="7"/>
+    <rect x="424" y="244" width="60" height="62" rx="7"/>
+    <rect x="565" y="244" width="72" height="64" rx="7"/>
+  </g>
+  <!-- Center Folding Door -->
+  <rect x="494" y="242" width="56" height="104" rx="4" fill="#0F172A" stroke="#FCA5A5" stroke-width="1.5"/>
+  <line x1="522" y1="242" x2="522" y2="346" stroke="#475569" stroke-width="2"/>
+  <!-- Brand label -->
+  <text x="310" y="330" font-family="sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" letter-spacing="1.5">CITY BUS METRO DOUBLE-DECKER</text>
+  <!-- Headlights -->
+  <rect x="632" y="315" width="14" height="14" rx="4" fill="#FEF08A"/>
+  <!-- Wheels -->
+  <circle cx="255" cy="350" r="32" fill="#0F172A"/>
+  <circle cx="255" cy="350" r="17" fill="#E2E8F0"/>
+  <circle cx="255" cy="350" r="7" fill="#142B4A"/>
+  <circle cx="530" cy="350" r="32" fill="#0F172A"/>
+  <circle cx="530" cy="350" r="17" fill="#E2E8F0"/>
+  <circle cx="530" cy="350" r="7" fill="#142B4A"/>
+</svg>
